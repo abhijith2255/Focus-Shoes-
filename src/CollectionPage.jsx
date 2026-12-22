@@ -43,7 +43,7 @@ export default function CollectionPage({ data }) {
   const [phone, setPhone] = useState(() => window.innerWidth <= 1000);
   const PRODUCTS = (phone && data.mobileProducts) || data.products;
   const P = (n) => `/images/${slug}/${n}.png`;
-  const { setCart, query, setQuery } = useShop();
+  const { addToCart, query, setQuery } = useShop();
   const page = useRef(null);
   const [wish, setWish] = useState({});
   const [color, setColor] = useState("");
@@ -196,7 +196,7 @@ export default function CollectionPage({ data }) {
                   <h3><a href={`#product/${slug}/${x.img}`}>{x.t}</a></h3>
                   <p className="mn-card__r"><Star fill="#f9b50b" strokeWidth={0} /> {x.r} ({x.n})</p>
                   <p className="mn-card__p">{rupee(x.p)}{x.was && <s>{rupee(x.was)}</s>}</p>
-                  <button className="mn-card__add" onClick={() => setCart((n) => n + 1)}>{data.cartLabel ? <ShoppingCart strokeWidth={2} /> : <ShoppingBag strokeWidth={2} />} {data.cartLabel || "Add to Bag"}</button>
+                  <button className="mn-card__add" onClick={() => addToCart({ id: `${slug}/${x.img}`, name: x.t, price: x.p, img: P(x.img), href: `#product/${slug}/${x.img}` })}>{data.cartLabel ? <ShoppingCart strokeWidth={2} /> : <ShoppingBag strokeWidth={2} />} {data.cartLabel || "Add to Bag"}</button>
                 </div>
               </article>
             ))}

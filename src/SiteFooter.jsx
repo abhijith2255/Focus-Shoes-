@@ -37,6 +37,7 @@ export default function SiteFooter() {
       <div className="sf-bar">
         <span>© 2026 Focus Shoes. All Rights Reserved.</span>
         <span>GSTIN : {GSTIN}</span>
+        <span>Created by <a href="https://highmaxtechstudio.com" target="_blank" rel="noopener noreferrer" className="sf-credit">Highmax Techstudio</a></span>
       </div>
     </footer>
   );

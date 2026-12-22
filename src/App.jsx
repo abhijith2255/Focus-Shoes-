@@ -3,7 +3,8 @@ import Homepage from "./Homepage.jsx";
 import CollectionPage from "./CollectionPage.jsx";
 import SiteHeader from "./SiteHeader.jsx";
 import SiteFooter from "./SiteFooter.jsx";
-import { Shop } from "./shop.js";
+import CartPage from "./CartPage.jsx";
+import { Shop, useCart } from "./shop.js";
 import ProductPage from "./ProductPage.jsx";
 import { findProduct } from "./catalog.jsx";
 import { MEN, WOMEN, KIDS, BAGS, UMBRELLAS } from "./collections.js";
@@ -14,7 +15,7 @@ const PAGES = { "#men": MEN, "#women": WOMEN, "#kids": KIDS, "#bags": BAGS, "#um
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
 
-  const [cart, setCart] = useState(0);
+  const cart = useCart();
   const [query, setQuery] = useState("");
   const keepQuery = useRef(false);
 
@@ -31,14 +32,14 @@ export default function App() {
   const data = PAGES[hash];
 
   useEffect(() => {
-    const el = !data && !hash.startsWith("#product") && hash && hash !== "#home" && document.getElementById(hash.slice(1));
+    const el = !data && !hash.startsWith("#product") && hash !== "#cart" && hash && hash !== "#home" && document.getElementById(hash.slice(1));
     if (el) el.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash, data]);
 
   // "#product" is the AeroRun; "#product/<collection>/<id>" is any other product
   const item = hash === "#product" || hash.startsWith("#product/") ? findProduct(hash.slice("#product/".length)) : null;
-  const active = data ? data.name : item && item.collection !== "Best Sellers" ? item.collection : hash === "#offers" ? "Offers" : "Home";
+  const active = data ? data.name : item && item.collection !== "Best Sellers" ? item.collection : hash === "#offers" ? "Offers" : hash === "#cart" ? "" : "Home";
 
   // collection pages filter as you type; elsewhere, Enter takes you to the results
   const search = () => {
@@ -54,9 +55,9 @@ export default function App() {
   };
 
   return (
-    <Shop.Provider value={{ cart, setCart, query, setQuery }}>
+    <Shop.Provider value={{ ...cart, query, setQuery }}>
       <SiteHeader active={active} onSubmit={search} />
-      {item ? <ProductPage key={hash} item={item} /> : data ? <CollectionPage key={data.slug} data={data} /> : <Homepage />}
+      {hash === "#cart" ? <CartPage /> : item ? <ProductPage key={hash} item={item} /> : data ? <CollectionPage key={data.slug} data={data} /> : <Homepage />}
       <SiteFooter />
     </Shop.Provider>
   );

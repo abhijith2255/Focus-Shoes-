@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import { Search, User, Heart, ShoppingCart, Phone, Menu, X } from "lucide-react";
-import { NAV, GSTIN, PHONE, PHONE_LINK } from "./Homepage.jsx";
+import { Search, User, Heart, ShoppingCart, Menu, X } from "lucide-react";
+import { NAV } from "./Homepage.jsx";
 import { useShop } from "./shop.js";
 import "./SiteHeader.css";
 
 /* The one navbar used on every page. */
 export default function SiteHeader({ active, onSubmit }) {
-  const { cart, query, setQuery } = useShop();
+  const { count, query, setQuery } = useShop();
   const [menu, setMenu] = useState(false);
   const [finding, setFinding] = useState(false);
 
@@ -14,8 +14,7 @@ export default function SiteHeader({ active, onSubmit }) {
     <div className="sh">
       <div className="sh-top">
         <div className="sh-wrap">
-          <span>GSTIN : {GSTIN}</span>
-          <a href={PHONE_LINK}><Phone size={12} fill="currentColor" strokeWidth={0} /> {PHONE}</a>
+          <p>Free delivery on orders above ₹999<span> &nbsp;·&nbsp; Easy returns within 7 days</span></p>
         </div>
       </div>
       <header className="sh-header">
@@ -37,7 +36,7 @@ export default function SiteHeader({ active, onSubmit }) {
             <button className="sh-searchbtn" aria-label="Search" onClick={() => setFinding(!finding)}><Search strokeWidth={1.6} /></button>
             <button aria-label="Account"><User strokeWidth={1.6} /></button>
             <button aria-label="Wishlist"><Heart strokeWidth={1.6} /></button>
-            <button aria-label="Cart" className="sh-cart"><ShoppingCart strokeWidth={1.6} /><b>{cart}</b></button>
+            <a href="#cart" aria-label="Cart" className="sh-cart" onClick={() => setMenu(false)}><ShoppingCart strokeWidth={1.6} /><b>{count}</b></a>
           </div>
         </div>
       </header>

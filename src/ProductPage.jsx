@@ -18,7 +18,7 @@ export default function ProductPage({ item }) {
   const [color, setColor] = useState(0);
   const [size, setSize] = useState(SIZES ? SIZES[Math.floor(SIZES.length / 3)] : null);
   const [qty, setQty] = useState(1);
-  const { setCart } = useShop();
+  const { addToCart } = useShop();
   const [wish, setWish] = useState({});
   const [tab, setTab] = useState("details");
   const [note, setNote] = useState("");
@@ -33,7 +33,15 @@ export default function ProductPage({ item }) {
     return () => window.removeEventListener("resize", fit);
   }, []);
 
-  const add = (n) => setCart((c) => c + n);
+  const add = () => addToCart({
+    id: window.location.hash.slice("#product/".length) || "aerorun",
+    name: item.fullName,
+    price: item.price,
+    img: VIEWS[0].thumb,
+    href: window.location.hash,
+    size: SIZES ? size : undefined,
+    color: COLORS ? COLORS[color][1] : undefined,
+  }, qty);
   const heart = (key) => (
     <button className={"pd-heart" + (key === "main" ? " pd-heart--main" : "") + (wish[key] ? " on" : "")} aria-label="Add to wishlist" onClick={() => setWish({ ...wish, [key]: !wish[key] })}>
       <Heart strokeWidth={1.9} fill={wish[key] ? "currentColor" : "none"} />
@@ -97,8 +105,8 @@ export default function ProductPage({ item }) {
             <span>{qty}</span>
             <button aria-label="More" onClick={() => setQty(qty + 1)}><Plus /></button>
           </div>
-          <button className="pd-add" onClick={() => { add(qty); setNote(""); }}><ShoppingCart strokeWidth={2} /> Add to Cart</button>
-          <button className="pd-buy" onClick={() => setNote("Checkout is not connected yet.")}><Zap strokeWidth={2} /> Buy Now</button>
+          <button className="pd-add" onClick={() => { add(); setNote("Added to your cart."); }}><ShoppingCart strokeWidth={2} /> Add to Cart</button>
+          <button className="pd-buy" onClick={() => { add(); window.location.hash = "#cart"; }}><Zap strokeWidth={2} /> Buy Now</button>
           <p className="pd-note" role="status">{note}</p>
         </div>
 
@@ -139,7 +147,7 @@ export default function ProductPage({ item }) {
                 </a>
                 <p className="pd-r"><Star fill="#f9b50b" strokeWidth={0} /> {x.r} ({x.n})</p>
                 <p className="pd-p">{rupee(x.p)}{x.was && <s>{rupee(x.was)}</s>}</p>
-                <button className="pd-r-add" onClick={() => add(1)}><ShoppingCart strokeWidth={2} /> Add to Cart</button>
+                <button className="pd-r-add" onClick={() => addToCart({ id: x.href.slice("#product/".length), name: x.a + " " + x.b, price: x.p, img: x.img, href: x.href })}><ShoppingCart strokeWidth={2} /> Add to Cart</button>
               </article>
             ))}
           </div>
