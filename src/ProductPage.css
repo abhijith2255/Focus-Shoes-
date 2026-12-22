@@ -257,3 +257,44 @@
   .pd .pd-thumbs button, .pd .pd-thumbs button:first-child { flex: 1; width: auto; height: 68px; }
   .pd-thumbs img { width: 68px; max-height: 60px; }
 }
+
+/* ===== premium phone styling (360px units), matches the mobile home page ===== */
+@media (max-width: 1000px) {
+  .pd.pd { --gold: #a8854a; --tan: #e6ddcf; --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, serif; background: #fbf9f6; }
+  .pd.pd .pd-crumbs { color: #6d675d; }
+  .pd.pd .pd-photo > img { border-radius: 4px; }
+  .pd.pd .pd-dots button.on { background: #141414; }
+  .pd.pd .pd-thumbs button { border: 1px solid var(--tan); border-radius: 4px; background: #fff; }
+  .pd.pd .pd-thumbs button.on { border: 1.5px solid #141414; }
+
+  .pd.pd .pd-badge { border-radius: 0; background: #f1ebe2; color: #7a5c26; letter-spacing: .08em; text-transform: uppercase; }
+  .pd.pd .pd-info h1 { font-family: var(--serif); letter-spacing: 0; font-size: 22px; }
+  .pd.pd .pd-info h1.is-long { font-size: 18px; }
+  .pd.pd .pd-info h1.is-longer { font-size: 16.5px; }
+  .pd.pd .pd-sub { font-family: Georgia, serif; font-style: italic; color: #5f594f; }
+  .pd.pd .pd-price em { border-radius: 0; background: #7a5c26; }
+  .pd.pd .pd-label { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; }
+  .pd.pd .pd-label span { letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .pd.pd .pd-colors button, .pd.pd .pd-sizes button { border-radius: 0; border: 1px solid var(--tan); background: #fff; }
+  .pd.pd .pd-colors button.on { border: 1.5px solid #141414; }
+  .pd.pd .pd-sizes button.on { border-color: #141414; background: #141414; color: #fff; }
+  .pd.pd .pd-qty { border-radius: 0; background: var(--tan); }
+  .pd.pd .pd-add, .pd.pd .pd-buy { border-radius: 0; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .pd.pd .pd-add { background: #141414; color: #fff; }
+  .pd.pd .pd-buy { border: 1.5px solid #141414; background: transparent; color: #141414; }
+  .pd.pd .pd-note { color: #7a5c26; }
+
+  .pd.pd .pd-lower { border-top: 1px solid var(--tan); padding-top: 14px; }
+  .pd.pd .pd-panel { border: 1px solid var(--tan); border-radius: 4px; background: #fff; box-shadow: none; }
+  .pd.pd .pd-panel li svg { color: var(--gold); }
+  .pd.pd .pd-related { margin-top: 24px; }
+  .pd.pd .pd-related h2 { font-family: var(--serif); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+  .pd.pd .pd-related article { border: 1px solid var(--tan); border-radius: 4px; background: #fff; box-shadow: none; }
+  .pd.pd .pd-related h3 { font-family: var(--serif); }
+  .pd.pd .pd-r-add { border: 0; border-radius: 0; background: #141414; color: #fff; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+  .pd.pd .pd-bar { border-top: 1px solid var(--tan); }
+  .pd.pd .pd-bar button.on { color: #141414; }
+  .pd.pd .pd-bar button.on svg { color: var(--gold); }
+  .pd.pd .pd-bar button.on::after { background: var(--gold); }
+}

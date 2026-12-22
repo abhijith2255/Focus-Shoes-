@@ -663,3 +663,73 @@ body { margin: 0; }
   .mn.mn .mn-foot > * { position: static; }
   .mn.mn .mn-end { padding: 0 var(--side); }
 }
+
+/* ===== premium phone styling (667px units), matches the mobile home page ===== */
+@media (max-width: 1000px) {
+  .mn.mn.mn { --gold: #a8854a; --tan: #e6ddcf; --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, serif; background: #fbf9f6; }
+
+  /* hero: photo on top, centred text below */
+  .mn.mn.mn .mn-hero { display: flex; flex-direction: column; align-items: center; height: auto; padding: 0 36px 36px; overflow: hidden; background: #f5efe9; text-align: center; }
+  .mn.mn.mn .mn-hero::after { display: none; }
+  .mn.mn.mn .mn-hero__img { position: relative; left: auto; right: auto; top: auto; flex: none; width: 667px; height: 340px; background-size: cover; background-position: right center; -webkit-mask-image: none; mask-image: none; }
+  .mn.mn.mn .mn-hero :is(h1, p, .mn-hero__rule, .mn-hero__btn, .mn-headline, .mn-crumbs) { position: static; }
+  .mn.mn.mn .mn-hero h1 { margin-top: 32px; font-family: var(--serif); font-size: 46px; line-height: 54px; letter-spacing: 0; color: #141414; white-space: normal; }
+  .mn.mn.mn .mn-hero h1 br { display: none; }
+  .mn.mn.mn .mn-headline { margin-top: 32px; }
+  .mn.mn.mn .mn-headline strong { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .mn.mn.mn .mn-headline strong::after { display: none; }
+  .mn.mn.mn .mn-headline h2.mn-headline__m { font-family: var(--serif); font-size: 44px; line-height: 50px; }
+  .mn.mn.mn .mn-hero__rule { width: 56px; height: 1px; margin-top: 18px; background: var(--gold); }
+  .mn.mn.mn--umbrellas .mn-hero__rule { display: block; }
+  .mn.mn.mn .mn-hero p { margin-top: 18px; font-family: Georgia, serif; font-style: italic; font-size: 21px; line-height: 32px; color: #5f594f; }
+  .mn.mn.mn .mn-hero__btn { width: 270px; height: 66px; margin-top: 28px; border-radius: 0; background: #141414; font-size: 17px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; gap: 14px; }
+  .mn.mn.mn .mn-crumbs { order: 9; margin-top: 28px; justify-content: center; font-size: 15px; color: #6d675d; }
+
+  /* category tiles */
+  .mn.mn.mn .mn-types { margin-top: 24px; }
+  .mn.mn.mn .mn-type { border: 1px solid var(--tan); border-radius: 6px; background: #fff; }
+  .mn.mn.mn .mn-type.on { border: 2px solid #141414; }
+  .mn.mn.mn .mn-type span { font-family: var(--serif); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13.5px; }
+
+  /* filter / sort bar */
+  .mn.mn.mn .mn-bar { height: 82px; margin: 22px 24px 0; padding: 0; border-top: 1px solid var(--tan); border-bottom: 1px solid var(--tan); }
+  .mn.mn.mn .mn-bar__filter { border-color: var(--tan); font-size: 15px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .mn.mn.mn .mn-views::before { border-color: var(--tan); margin-right: 14px; }
+  .mn.mn.mn .mn-views button { width: 44px; height: 44px; border-radius: 0; border-color: var(--tan); }
+  .mn.mn.mn .mn-views button.on { background: #141414; border-color: #141414; }
+  .mn.mn.mn .mn-sort { margin-left: auto; margin-right: 8px; }
+
+  /* product cards */
+  .mn.mn.mn .mn-grid { gap: 18px; margin: 22px 24px 0; }
+  .mn.mn.mn .mn-card { border: 1px solid var(--tan); border-radius: 6px; box-shadow: none; }
+  .mn.mn.mn .mn-grid--grid .mn-card { height: 418px; text-align: center; }
+  .mn.mn.mn .mn-grid--grid .mn-card img { left: 14px; top: 48px; width: calc(100% - 28px); height: 170px; }
+  .mn.mn.mn .mn-grid--grid .mn-card__b h3 { left: 10px; right: 10px; top: 232px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--serif); font-size: 21px; line-height: 27px; }
+  .mn.mn.mn .mn-grid--grid .mn-card__r { left: 0; right: 0; top: 266px; justify-content: center; font-size: 15px; }
+  .mn.mn.mn .mn-grid--grid .mn-card__p { left: 0; right: 0; top: 294px; justify-content: center; font-size: 22px; line-height: 28px; }
+  .mn.mn.mn .mn-grid--grid .mn-card__add { left: 16px; right: 16px; top: 344px; height: 54px; }
+  .mn.mn.mn .mn-card__add { border: 0; border-radius: 0; background: #141414; color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .mn.mn.mn .mn-tag { border-radius: 0; background: #f1ebe2; color: #7a5c26; letter-spacing: .08em; text-transform: uppercase; }
+  .mn.mn.mn .mn-tag.hot { background: #141414; color: #fff; }
+
+  .mn.mn.mn .mn-pages { margin-top: 26px; }
+  .mn.mn.mn .mn-pages button { border-radius: 0; background: #fff; border: 1px solid var(--tan); }
+  .mn.mn.mn .mn-pages button.on { background: #141414; border-color: #141414; color: #fff; }
+
+  /* store promises: 2 x 2 */
+  .mn.mn.mn .mn-perks { grid-template-columns: 1fr 1fr; width: auto; height: auto; margin: 34px 24px 0; border-radius: 0; background: none; border-top: 1px solid var(--tan); border-bottom: 1px solid var(--tan); }
+  .mn.mn.mn .mn-perks li { flex-direction: column; justify-content: center; gap: 12px; margin: 0; padding: 26px 6px; border: 0; text-align: center; font-size: 16px; line-height: 23px; }
+  .mn.mn.mn .mn-perks li:nth-child(even) { border-left: 1px solid var(--tan); }
+  .mn.mn.mn .mn-perks li:nth-child(n+3) { border-top: 1px solid var(--tan); }
+  .mn.mn.mn .mn-perks svg { width: 42px; height: 42px; stroke-width: 1.2; color: var(--gold); }
+
+  /* newsletter */
+  .mn.mn.mn .mn-news { display: flex; flex-direction: column; align-items: center; width: auto; height: auto; margin: 44px 24px 6px; padding: 40px 30px; border-radius: 6px; background: #f1ebe2; text-align: center; }
+  .mn.mn.mn .mn-news :is(.mn-news__i, h3, p, div, input, button) { position: static; }
+  .mn.mn.mn .mn-news__i { width: 42px; height: 42px; color: var(--gold); }
+  .mn.mn.mn .mn-news h3 { margin-top: 14px; font-family: var(--serif); font-size: 29px; line-height: 38px; }
+  .mn.mn.mn .mn-news p { margin-top: 8px; font-size: 17px; line-height: 25px; color: #5f594f; }
+  .mn.mn.mn .mn-news div { display: flex; flex-direction: column; gap: 12px; width: 100%; height: auto; margin-top: 24px; border-radius: 0; background: none; }
+  .mn.mn.mn .mn-news input { width: 100%; height: 62px; padding: 0 18px; border: 1px solid #ddd3c2; background: #fff; text-align: center; font-size: 21px; }
+  .mn.mn.mn .mn-news button { width: 100%; height: 62px; border-radius: 0; font-size: 16px; letter-spacing: .22em; text-transform: uppercase; }
+}
