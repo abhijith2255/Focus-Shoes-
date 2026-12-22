@@ -274,3 +274,76 @@ body { margin: 0; }
   .fs-foot__bar { height: 21px; padding: 0; }
   .fs-foot__bar-in { flex-direction: row; padding: 0 35px 0 38px; font-size: 9px; }
 }
+
+/* ===== premium phone styling (533px units), same serif + gold as the navbar and footer ===== */
+@media (max-width: 640px) {
+  .fs { --gold: #a8854a; --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, serif; background: #fbf9f6; }
+
+  /* hero: large photo on top, centred text below */
+  .fs-hero { height: auto; padding-top: 340px; background-size: auto 340px; background-position: right top; background-repeat: no-repeat; background-color: #f5efe9; }
+  .fs-hero__in { height: auto; display: flex; flex-direction: column; align-items: center; padding: 28px 30px 30px; text-align: center; }
+  .fs-hero h1, .fs-hero p, .fs-hero .fs-btn, .fs-dots { position: static; }
+  .fs-hero h1 { font-family: var(--serif); font-size: 42px; line-height: 48px; font-weight: 700; color: #141414; }
+  .fs-hero h1 br { display: none; }
+  .fs-hero h1 br:last-child { display: inline; }
+  .fs-hero p { margin-top: 14px; font-family: Georgia, serif; font-style: italic; font-size: 18px; line-height: 28px; color: #5f594f; }
+  .fs-hero .fs-btn { width: 220px; height: 54px; margin-top: 22px; border-radius: 0; background: #141414; font-size: 14px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; gap: 12px; }
+  .fs-hero .fs-btn svg { width: 17px; height: 17px; }
+  .fs-dots { display: none; }
+
+  /* categories: two large cards in a row, umbrellas across */
+  .fs-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; padding: 0 24px; }
+  .fs-cat, .fs-cat:nth-child(n+4) { width: auto; height: 210px; margin: 0; border-radius: 4px; background: #fff; border: 1px solid #ece5da; box-shadow: none; }
+  .fs-cat:nth-child(5) { grid-column: 1 / -1; }
+  .fs-cat img { left: 10px; top: 14px; width: calc(100% - 20px); height: 122px; }
+  .fs-cat__t { left: 0; right: 0; bottom: 18px; text-align: center; font-size: 11px; line-height: 16px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .fs-cat__t b { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 23px; line-height: 28px; letter-spacing: .1em; color: #141414; }
+  .fs-cat__go { display: none; }
+
+  /* store promises: 2 x 2 */
+  .fs-perks { grid-template-columns: 1fr 1fr; height: auto; margin: 26px 24px 0; padding: 0; row-gap: 0; border-top: 1px solid #e6ddcf; border-bottom: 1px solid #e6ddcf; }
+  .fs-perks li, .fs-perks li:nth-child(n), .fs-perks li:nth-child(n+2) { flex-direction: column; justify-content: center; gap: 9px; padding: 20px 6px; border-left: 0; text-align: center; }
+  .fs-perks li:nth-child(even) { border-left: 1px solid #e6ddcf; }
+  .fs-perks li:nth-child(n+3) { border-top: 1px solid #e6ddcf; }
+  .fs-perks li svg { width: 34px; height: 34px; stroke-width: 1.2; color: var(--gold); }
+  .fs-perks span { font-size: 13px; line-height: 18px; }
+  .fs-perks li:nth-child(2) b { width: auto; white-space: nowrap; }
+  .fs-perks em.light { font-size: 13px; }
+
+  /* section titles */
+  .fs-sec, .fs-sec--best { margin-top: 44px; padding: 0 24px; }
+  .fs-sec h2 { margin: 0; text-align: center; font-family: var(--serif); font-size: 27px; line-height: 34px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 16px; }
+  .fs-sec h2::after { left: 50%; width: 46px; height: 1px; margin-left: -23px; background: var(--gold); }
+
+  /* collections: tall banners */
+  .fs-colls { gap: 14px; margin-top: 22px; }
+  .fs-coll, .fs-coll:nth-child(3) { height: 212px; border-radius: 4px; box-shadow: none; }
+  .fs-coll img { position: static; width: 100%; height: 100%; object-position: right center; -webkit-mask-image: none; mask-image: none; }
+  .fs-coll__t { left: 30px; top: 50px; font-family: var(--serif); font-size: 29px; line-height: 34px; }
+  .fs-coll__go { left: 30px; top: 136px; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; padding-bottom: 5px; border-bottom: 1.5px solid var(--gold); display: flex; align-items: center; gap: 8px; }
+  .fs-coll__go::before { content: "EXPLORE"; font-size: 12px; font-weight: 700; letter-spacing: .24em; }
+  .fs-coll__go svg { width: 16px; height: 16px; }
+
+  /* best sellers */
+  .fs-best { gap: 14px; margin-top: 22px; }
+  .fs-prod { height: 318px; border-radius: 4px; border: 1px solid #ece5da; background: #fff; box-shadow: none; text-align: center; }
+  .fs-prod img { left: 8px; top: 30px; width: calc(100% - 16px); height: 130px; }
+  .fs-prod__heart { right: 12px; top: 12px; width: 24px; height: 24px; }
+  .fs-prod__heart svg { width: 24px; height: 24px; }
+  .fs-prod h3, .fs-prod__r, .fs-prod__p { left: 0; right: 0; justify-content: center; }
+  .fs-prod h3 { top: 176px; font-family: var(--serif); font-size: 18px; line-height: 23px; }
+  .fs-prod__r { top: 204px; font-size: 13px; line-height: 18px; }
+  .fs-prod__r svg { width: 15px; height: 15px; }
+  .fs-prod__p { top: 228px; font-size: 19px; line-height: 25px; }
+  .fs-prod__add, .fs-prod__add:hover, .fs-prod__add.is-first { left: 16px; top: 264px; width: calc(100% - 32px); height: 40px; border: 0; border-radius: 0; background: #141414; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* newsletter */
+  .fs-news { display: flex; flex-direction: column; align-items: center; height: auto; margin: 44px 24px 6px; padding: 32px 24px; border-radius: 4px; background: #f1ebe2; text-align: center; }
+  .fs-news__i { position: static; width: 34px; height: 34px; color: var(--gold); }
+  .fs-news__t { position: static; margin-top: 12px; }
+  .fs-news h3 { font-family: var(--serif); font-size: 23px; line-height: 30px; }
+  .fs-news p { margin-top: 6px; font-size: 14px; line-height: 20px; color: #5f594f; }
+  .fs-news__f { position: static; display: flex; flex-direction: column; gap: 10px; width: 100%; height: auto; margin-top: 20px; border-radius: 0; background: none; }
+  .fs-news__f input { position: static; width: 100%; height: 50px; padding: 0 16px; border: 1px solid #ddd3c2; background: #fff; text-align: center; font-size: 17px; }
+  .fs-news__f .fs-btn { position: static; width: 100%; height: 50px; border-radius: 0; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
+}
