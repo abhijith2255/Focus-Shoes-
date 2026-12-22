@@ -733,3 +733,23 @@ body { margin: 0; }
   .mn.mn.mn .mn-news input { width: 100%; height: 62px; padding: 0 18px; border: 1px solid #ddd3c2; background: #fff; text-align: center; font-size: 21px; }
   .mn.mn.mn .mn-news button { width: 100%; height: 62px; border-radius: 0; font-size: 16px; letter-spacing: .22em; text-transform: uppercase; }
 }
+
+/* ===== subcategories as round images, centred ===== */
+.mn.mn.mn .mn-types { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 44px; margin-top: 22px; margin-bottom: 8px; }
+.mn.mn.mn .mn-types .mn-type { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; width: 128px; height: auto; border: 0; border-radius: 0; background: none; text-align: center; }
+.mn.mn.mn .mn-types .mn-type img { width: 112px; height: 112px; margin: 0; padding: 10px; border: 1px solid #e6ddcf; border-radius: 50%; background: #fff; object-fit: contain; mix-blend-mode: normal; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.mn.mn.mn .mn-types .mn-type:hover img { transform: translateY(-3px); border-color: #a8854a; box-shadow: 0 8px 18px rgba(0, 0, 0, .1); }
+.mn.mn.mn .mn-types .mn-type.on img { border: 2px solid #141414; box-shadow: 0 0 0 4px #e6ddcf; }
+.mn.mn.mn .mn-types .mn-type span { margin: 10px 0 0; font-size: 13px; line-height: 18px; white-space: normal; }
+
+@media (max-width: 1000px) {
+  .mn.mn.mn .mn-types { gap: 18px 8px; margin: 26px 16px 4px; }
+  .mn.mn.mn .mn-types .mn-type { width: 119px; }
+  .mn.mn.mn .mn-types .mn-type img { width: 110px; height: 110px; padding: 9px; }
+  .mn.mn.mn .mn-types .mn-type span { font-size: 14px; line-height: 19px; }
+  /* six tiles sit 3 + 3, seven sit 4 + 3 */
+  .mn.mn.mn .mn-types:has(> :nth-child(6):last-child) .mn-type { width: 196px; }
+  .mn.mn.mn .mn-types:has(> :nth-child(6):last-child) .mn-type img { width: 140px; height: 140px; }
+  .mn.mn.mn .mn-types:has(> :nth-child(7):last-child) .mn-type { width: 150px; }
+  .mn.mn.mn .mn-types:has(> :nth-child(7):last-child) .mn-type img { width: 124px; height: 124px; }
+}

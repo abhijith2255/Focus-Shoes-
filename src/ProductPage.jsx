@@ -3,6 +3,7 @@ import {
   Heart, ShoppingCart, X, House, ChevronRight, Star, Ruler, Minus, Plus, Zap, Maximize, Check, ArrowRight, FileText, AlignLeft, MessagesSquare,
 } from "lucide-react";
 import { useShop } from "./shop.js";
+import { flyToCart } from "./flyToCart.js";
 import { rupee } from "./catalog.jsx";
 import "./ProductPage.css";
 
@@ -33,7 +34,9 @@ export default function ProductPage({ item }) {
     return () => window.removeEventListener("resize", fit);
   }, []);
 
-  const add = () => addToCart({
+  const add = () => {
+    flyToCart(document.querySelector(".pd-photo > img"));
+    addToCart({
     id: window.location.hash.slice("#product/".length) || "aerorun",
     name: item.fullName,
     price: item.price,
@@ -42,6 +45,7 @@ export default function ProductPage({ item }) {
     size: SIZES ? size : undefined,
     color: COLORS ? COLORS[color][1] : undefined,
   }, qty);
+  };
   const heart = (key) => (
     <button className={"pd-heart" + (key === "main" ? " pd-heart--main" : "") + (wish[key] ? " on" : "")} aria-label="Add to wishlist" onClick={() => setWish({ ...wish, [key]: !wish[key] })}>
       <Heart strokeWidth={1.9} fill={wish[key] ? "currentColor" : "none"} />
@@ -147,7 +151,7 @@ export default function ProductPage({ item }) {
                 </a>
                 <p className="pd-r"><Star fill="#f9b50b" strokeWidth={0} /> {x.r} ({x.n})</p>
                 <p className="pd-p">{rupee(x.p)}{x.was && <s>{rupee(x.was)}</s>}</p>
-                <button className="pd-r-add" onClick={() => addToCart({ id: x.href.slice("#product/".length), name: x.a + " " + x.b, price: x.p, img: x.img, href: x.href })}><ShoppingCart strokeWidth={2} /> Add to Cart</button>
+                <button className="pd-r-add" onClick={(e) => { flyToCart(e.currentTarget.closest("article").querySelector("img")); addToCart({ id: x.href.slice("#product/".length), name: x.a + " " + x.b, price: x.p, img: x.img, href: x.href }); }}><ShoppingCart strokeWidth={2} /> Add to Cart</button>
               </article>
             ))}
           </div>

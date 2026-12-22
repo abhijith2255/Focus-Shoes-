@@ -1,0 +1,4 @@
+.fly { position: fixed; z-index: 1000; padding: 8px; border: 1px solid #e6ddcf; border-radius: 50%; background: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, .22); object-fit: contain; pointer-events: none; }
+.fly-cart { position: fixed; z-index: 999; right: 16px; top: 16px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: #141414; color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .28); font-family: "Inter", system-ui, sans-serif; }
+.fly-cart svg { width: 24px; height: 24px; }
+.fly-cart b { position: absolute; right: 2px; top: 2px; min-width: 18px; height: 18px; border-radius: 99px; background: #bb010f; font-size: 10px; line-height: 18px; text-align: center; }

@@ -3,6 +3,7 @@ import {
   Heart, Truck, BadgeCheck, CreditCard, RotateCcw, ArrowRight, Star, ShoppingBag, Mail,
 } from "lucide-react";
 import { useShop } from "./shop.js";
+import { flyToCart } from "./flyToCart.js";
 import "./Homepage.css";
 
 /* Replace images by dropping a new file with the SAME name into /public/images */
@@ -144,7 +145,7 @@ export default function Homepage() {
               <h3><a href={"#product/home/best" + (i + 1)}>{b.t}</a></h3>
               <p className="fs-prod__r"><Star size={14} fill="#f5b324" strokeWidth={0} /> {b.r} <span>({b.n})</span></p>
               <div className="fs-prod__p">{b.p}</div>
-              <button className={"fs-prod__add" + (i === 0 ? " is-first" : "")} onClick={() => { const id = b.img.match(/best\d/)[0]; addToCart({ id: "home/" + id, name: b.t, price: Number(b.p.replace(/\D/g, "")), img: b.img, href: "#product/home/" + id }); }}>
+              <button className={"fs-prod__add" + (i === 0 ? " is-first" : "")} onClick={(e) => { flyToCart(e.currentTarget.closest("article").querySelector("img")); const id = b.img.match(/best\d/)[0]; addToCart({ id: "home/" + id, name: b.t, price: Number(b.p.replace(/\D/g, "")), img: b.img, href: "#product/home/" + id }); }}>
                 <ShoppingBag size={14} strokeWidth={2} /> Add to Bag
               </button>
             </article>
